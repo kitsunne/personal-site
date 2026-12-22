@@ -44,7 +44,7 @@ const Main = () => {
         <img src={require("../Images/me.jpg")} alt="logo" />
       </ImageContainer>
       <OptionalInfo>
-        <HobbiesLabel>// hobbies</HobbiesLabel>
+        <HobbiesLabel>{"// hobbies"}</HobbiesLabel>
         <HobbyList>
           <HobbyChip>.gameAddiction</HobbyChip>
           <HobbyChip>.fencing</HobbyChip>

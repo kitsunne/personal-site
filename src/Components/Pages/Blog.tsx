@@ -52,10 +52,16 @@ const Blog = () => {
            <Border>
              <Quote> 
               <b>2025.</b> Started working as a QA Engineer on CO-OP indie games. <br></br>
-              <ImageContainer>
-                 <StyledLink href="https://store.steampowered.com/app/4193590/Salvation_Denied/" target="_blank" rel="sd"> --Salvation Denied on Steam-- </StyledLink>
-                 <StyledLink href="https://store.steampowered.com/app/3905450/WheelMates/" target="_blank" rel="wm"> --WheelMates on Steam-- </StyledLink>
-              </ImageContainer>
+              <LinksRow>
+                 <StyledLink href="https://store.steampowered.com/app/4193590/Salvation_Denied/" target="_blank" rel="noopener noreferrer">
+                    Salvation Denied on Steam
+                    <Arrow aria-hidden="true">↗</Arrow>
+                  </StyledLink>
+                 <StyledLink href="https://store.steampowered.com/app/3905450/WheelMates/" target="_blank" rel="noopener noreferrer">
+                    WheelMates on Steam
+                    <Arrow aria-hidden="true">↗</Arrow>
+                  </StyledLink>
+              </LinksRow>
            </Quote>
            </Border>
         </Post>
@@ -206,32 +212,61 @@ const ImageContainer = styled.div`
   }
 `;
 
+const LinksRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 12px;
+  width: 100%;
+  text-align: center;
+`;
+
 const StyledLink = styled.a`
-  margin: 0 20px;
-  transition: all 0.2s ease-in-out;
-  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 10px;
+  max-width: 100%;
   color: #4bb49d;
   font-weight: bold;
   text-decoration: none;
-  font-size: 1.1rem;
-  letter-spacing: 5px;
-  border-radius: 4px;
-  padding: 5px;
-  font-size: 18px;
-
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding: 10px 18px;
+  border: 1px solid rgba(75, 180, 157, 0.4);
+  border-radius: 6px;
+  background: rgba(75, 180, 157, 0.06);
+  transition: all 0.25s ease-in-out;
 
   &:hover {
     color: white;
-    text-decoration: underline;
-    transition: all 0.3s linear;
+    border-color: #4bb49d;
+    background: rgba(75, 180, 157, 0.14);
+    box-shadow: 0 0 18px rgba(75, 180, 157, 0.3);
   }
+
   @media screen and (max-width: 480px) {
-    display: inline-block;
-    max-width: 100%;
-    margin: 5px 0;
-    letter-spacing: 2px;
-    font-size: 15px;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+    padding: 8px 12px;
+    gap: 7px;
     overflow-wrap: anywhere;
+  }
+  @media screen and (max-width: 350px) {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+`;
+
+const Arrow = styled.span`
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.25s ease-in-out;
+
+  ${StyledLink}:hover & {
+    transform: translate(2px, -2px);
   }
 `;
 
