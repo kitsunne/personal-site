@@ -12,7 +12,6 @@ const Home = () => {
 
 const Container = styled.div`
   margin: 0 50px;
-  overflow: hidden;
   animation-name: fadeInFromNone;
   animation-duration: 1.5s;
   animation-fill-mode: forwards;
@@ -30,13 +29,21 @@ const Container = styled.div`
       opacity: 1;
     }
   }
-  
+
+  @media screen and (max-width: 1024px) {
+    margin: 0 20px;
+  }
   @media screen and (max-width: 768px) {
-    margin: 0 10px;
+    margin: 0;
+    padding: 0 10px;
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+  }
+  @media screen and (max-width: 480px) {
+    padding: 0 10px;
   }
 `;
 

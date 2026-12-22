@@ -1,42 +1,57 @@
 import styled from "styled-components";
-import { GiGamepad, GiSamuraiHelmet } from "react-icons/gi";
 
 const Main = () => {
   document.title = "kitsunne: about";
   return (
     <MainWrapper>
       <FieldInfo>
-        <p>
-          const <span style={{ color: "#F37A53" }}>human</span> ={" "}
-          <span style={{ color: "#C863BE" }}> &#x7B; </span>
-        </p>
-        <p>
-          name:
-          <span style={{ color: " #4bb49d" }}>“Daria Kiseliova”</span>;
-        </p>
-        <p>
-          position:
-          <span style={{ color: " #4bb49d" }}>"QA Engineer"</span>;
-        </p>
-        <p>.testing();</p>
-        <p>
-          <span style={{ color: "#C863BE" }}> &#125;</span>;
-        </p>
+        <CodeLine>
+          const <CodeType>human</CodeType> = <CodeBrace>{"{"}</CodeBrace>
+        </CodeLine>
+        <CodeIndent>
+          <CodeLine>
+            <CodeKey>name:</CodeKey>{" "}
+            <CodeString>"Daria Kiseliova"</CodeString>;
+          </CodeLine>
+          <CodeLine>
+            <CodeKey>position:</CodeKey>{" "}
+            <CodeString>"QA Engineer"</CodeString>;
+          </CodeLine>
+          <CodeLine>
+            <CodeMethod>.testing()</CodeMethod>;
+          </CodeLine>
+        </CodeIndent>
+        <CodeLine>
+          <CodeBrace>{"}"}</CodeBrace>;
+        </CodeLine>
         <Speech>
           <Border>
-            <Quote>Hi, I am a Gamedev ronin with 3+ years of experience as QA Engineer on PC/console projects. </Quote>
+            <Quote>
+              Hi, I am a gamedev ronin with 4+ years of experience working on
+              PC/console projects.
+            </Quote>
           </Border>
         </Speech>
+        <Bio>
+          I love games and consider gamedev to be my calling. I have a lot of
+          gaming experience, since I was 6 years old I have been constantly
+          playing on PlayStation (an advanced gamepad user), and I also play on
+          PC. I want to be part of the gamedev community and contribute to cool
+          products.
+        </Bio>
       </FieldInfo>
       <ImageContainer>
-        <img src={require("../Images/me.jpg")} alt="logo"></img>
+        <img src={require("../Images/me.jpg")} alt="logo" />
       </ImageContainer>
       <OptionalInfo>
-        <Skill> .gameAddiction </Skill>
-        <Skill> .fencing </Skill>
-        <Skill> .witcherLover </Skill>
-        <Skill> .japaneseMythology </Skill>
-        <Skill> .travelling</Skill>
+        <HobbiesLabel>// hobbies</HobbiesLabel>
+        <HobbyList>
+          <HobbyChip>.gameAddiction</HobbyChip>
+          <HobbyChip>.fencing</HobbyChip>
+          <HobbyChip>.witcherLover</HobbyChip>
+          <HobbyChip>.japaneseMythology</HobbyChip>
+          <HobbyChip>.travelling</HobbyChip>
+        </HobbyList>
       </OptionalInfo>
     </MainWrapper>
   );
@@ -49,137 +64,274 @@ const MainWrapper = styled.main`
   justify-content: center;
   align-items: center;
   color: white;
-  margin: auto;
+  margin: 0 auto;
   width: 85%;
   @media screen and (max-width: 1920px) {
     width: 90%;
   }
-  @media screen and (max-width: 1440px) {
-    width: 90%;
-  }
   @media screen and (max-width: 1024px) {
-    width: 90%;
-    margin-top:150px;
+    width: 92%;
+    height: auto;
+    min-height: calc(100vh - 160px);
+    padding: 20px 0;
   }
   @media screen and (max-width: 768px) {
-    width: 90%;
+    width: 100%;
     flex-direction: column;
     text-align: center;
-    position: absolute;
-    top: 50%;
-    transform: translate(0, -50%);
-    margin-top:150px;
+    min-height: calc(100vh - 70px);
+    padding: 60px 0 30px;
   }
   @media screen and (max-width: 480px) {
-    width: 90%;
+    width: 100%;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height:100%;
-    margin-top:150px;
+    height: auto;
+    min-height: calc(100vh - 50px);
+    padding: 60px 0 30px;
   }
   @media screen and (max-width: 350px) {
-    margin-top:100px;
+    padding: 40px 0 20px;
+  }
+`;
+
+const CodeIndent = styled.div`
+  padding-left: 25px;
+
+  @media screen and (max-width: 480px) {
+    padding-left: 12px;
+  }
+`;
+
+const CodeLine = styled.p``;
+
+const CodeType = styled.span`
+  color: #f37a53;
+`;
+
+const CodeBrace = styled.span`
+  color: #c863be;
+`;
+
+const CodeKey = styled.span`
+  color: #5b5c66;
+`;
+
+const CodeString = styled.span`
+  color: #4bb49d;
+`;
+
+const CodeMethod = styled.span`
+  color: #f37a53;
+`;
+
+const HobbiesLabel = styled.div`
+  color: #5b5c66;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 22px;
+
+  @media screen and (max-width: 480px) {
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+`;
+
+const HobbyList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px 12px;
+  max-width: 100%;
+
+  @media screen and (max-width: 480px) {
+    gap: 14px 8px;
+  }
+`;
+
+const HobbyChip = styled.div`
+  color: #c863be;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 6px 12px;
+  border: 1px solid #5b5c66;
+  border-radius: 4px;
+  background: rgba(200, 99, 190, 0.05);
+  text-shadow: 0px 0px 14px rgba(200, 99, 190, 0.6);
+  transition: all 0.25s ease;
+
+  &:hover {
+    border-color: #c863be;
+    box-shadow: 0px 0px 18px rgba(200, 99, 190, 0.35);
+  }
+
+  @media screen and (max-width: 1024px) {
+    font-size: 14px;
+  }
+  @media screen and (max-width: 480px) {
+    font-size: 12px;
+    padding: 5px 9px;
   }
   @media screen and (max-width: 350px) {
-    margin-top:60px;
+    font-size: 11px;
+    padding: 4px 8px;
   }
- 
 `;
 
 const OptionalInfo = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  align-items: left;
-  height: 450px;
-  padding: 0 50px;
-  font-size: 20px;
-  @media screen and (max-width: 1920px) {
-    font-size: 18px;
+  align-items: center;
+  flex: 0 1 280px;
+  max-width: 100%;
+  height: auto;
+  padding: 0 20px;
+
+  @media screen and (max-width: 1024px) {
+    flex: 1 1 180px;
+    padding: 0 10px;
   }
-    @media screen and (max-width: 480px) {
-      height: 100px;
-      font-size: 15px;
-      flex-direction: row;
-      flex-wrap: wrap;
-      padding: 40px 20px;
-    }
-  `;
+  @media screen and (max-width: 768px) {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 560px;
+    padding: 20px 10px 0;
+  }
+  @media screen and (max-width: 480px) {
+    padding: 10px 4px 25px;
+  }
+`;
+
 const Speech = styled.div`
-  margin:10px;
+  margin: 10px;
   border: solid black;
-  float:left; 
+  max-width: 100%;
   border-width: 5px 3px 3px 5px;
-  border-color:  #ffffff;
-  border-radius:95% 4% 97% 5%/4% 94% 3% 95%;
+  border-color: #ffffff;
+  border-radius: 95% 4% 97% 5% / 4% 94% 3% 95%;
   transform: rotate(2deg);
   animation-name: blinking;
   animation-duration: 2s;
   animation-iteration-count: 100;
-  @keyframes blinking {
-  50% {
-    border-color: #f37a53;
-    box-shadow: 0px 0px 29px #f37a53;
-  }
-}
- `;
-const Border = styled.div`
-  margin:30px;
-  transform: rotate(-2deg);
-  @media screen and (max-width: 1920px) {
-    margin:20px;
+
+  @media screen and (max-width: 768px) {
+    margin: 10px auto;
   }
   @media screen and (max-width: 480px) {
-    margin:15px;
+    margin: 15px 0 0;
+    transform: rotate(1deg);
+  }
+  @keyframes blinking {
+    50% {
+      border-color: #f37a53;
+      box-shadow: 0px 0px 29px #f37a53;
+    }
+  }
+`;
+
+const Border = styled.div`
+  margin: 30px;
+
+  @media screen and (max-width: 1920px) {
+    margin: 20px;
+  }
+  @media screen and (max-width: 768px) {
+    margin: 15px;
+  }
+  @media screen and (max-width: 480px) {
+    margin: 10px 5px;
     text-align: center;
   }
 `;
+
 const Quote = styled.p`
-font-size:25px;
-@media screen and (max-width: 1920px) {
-    font-size:20px;
+  font-size: 25px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  @media screen and (max-width: 1920px) {
+    font-size: 20px;
   }
-    @media screen and (max-width: 480px) {
+  @media screen and (max-width: 480px) {
     font-size: 15px;
-  }`;
-const Skill = styled.div`
-font-weight: bold;
-text-shadow: 0px 0px 29px #c863be;
+  }
+`;
+
+const Bio = styled.div`
+  color: #e1e3ef;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 1.65;
+  letter-spacing: 0.3px;
+  margin: 22px 12px 0;
+  padding: 18px 22px;
+  max-width: 560px;
+  border: solid #ffffff;
+  border-width: 5px 3px 3px 5px;
+  border-radius: 95% 4% 97% 5% / 4% 94% 3% 95%;
+  transform: rotate(-2deg);
+
+  @media screen and (max-width: 1440px) {
+    font-size: 14px;
+    margin: 18px 8px 0;
+    padding: 16px 18px;
+  }
+  @media screen and (max-width: 768px) {
+    margin: 18px auto 0;
+  }
+  @media screen and (max-width: 480px) {
+    font-size: 13px;
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    line-height: 1.6;
+    transform: rotate(-1deg);
+  }
 `;
 
 const FieldInfo = styled.div`
   line-height: 35px;
   padding-left: 35px;
   border-left: 3px solid #5b5c66;
-  width:800px;
+  width: 800px;
+  max-width: 100%;
+  flex: 0 1 auto;
+
   @media screen and (max-width: 1920px) {
     margin-left: 55px;
   }
-
+  @media screen and (max-width: 1440px) {
+    width: 48%;
+    margin-left: 20px;
+  }
   @media screen and (max-width: 768px) {
-    padding: 25px 0;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 0 20px 20px;
+    text-align: center;
   }
   @media screen and (max-width: 480px) {
     text-align: left;
-    line-height: 20px;
+    line-height: 1.4;
     border-left: 3px solid #5b5c66;
-    margin-top:40px;
-    margin-left: 30px;
-    padding: 0 20px 0 10px;
-    width: 320px;
+    margin: 15px 0 0;
+    padding: 0 0 0 12px;
+    width: 100%;
+    max-width: 100%;
     height: fit-content;
   }
-  
 
   p {
     font-weight: bold;
     color: #e1e3ef;
     font-size: 22px;
     letter-spacing: 2px;
+
     @media screen and (max-width: 1920px) {
       font-size: 25px;
-  }
+    }
     @media screen and (max-width: 1440px) {
       font-size: 20px;
       line-height: 30px;
@@ -193,63 +345,30 @@ const FieldInfo = styled.div`
       line-height: 29px;
     }
     @media screen and (max-width: 480px) {
-      font-size: 18px;
-      line-height: 15px;
+      font-size: 15px;
+      line-height: 1.45;
+      letter-spacing: 1px;
     }
-  }
-  p:nth-child(2) {
-    margin-left: 25px;
-   
-    @media screen and (max-width: 480px) {
-      margin-left: 15px;
-    }
-  }
-  p:nth-child(3) {
-    margin-left: 25px;
-    @media screen and (max-width: 480px) {
-      margin-left: 15px;
-    }
-  }
-  p:nth-child(4) {
-    margin-left: 25px;
-    @media screen and (max-width: 480px) {
-      margin-left: 15px;
-    }
-  }
-  p:nth-child(5) {
-    margin-left: 25px;
-    @media screen and (max-width: 480px) {
-      margin-left: 15px;
-    }
-  }
-  span {
-    font-size: 25px;
-    font-weight: bold;
-    @media screen and (max-width: 1920px) {
-      font-size: 25px;
-  }
-    @media screen and (max-width: 1440px) {
-      font-size: 20px;
-    }
-    @media screen and (max-width: 1024px) {
-      font-size: 20px;
-    }
-    @media screen and (max-width: 768px) {
-      font-size: 20px;
-    }
-    @media screen and (max-width: 480px) {
-      font-size: 18px;
+    @media screen and (max-width: 350px) {
+      font-size: 14px;
     }
   }
 `;
+
 const ImageContainer = styled.div`
   margin: 0 auto;
+
   img {
     width: 420px;
-    border-radius: 50%; 
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    border: 2px solid rgba(75, 180, 157, 0.45);
+    box-shadow: 0px 0px 24px rgba(75, 180, 157, 0.2);
+
     @media screen and (max-width: 1920px) {
-    width: 450px;
-    } 
+      width: 450px;
+    }
     @media screen and (max-width: 1440px) {
       width: 300px;
     }
@@ -264,15 +383,13 @@ const ImageContainer = styled.div`
     @media screen and (max-width: 480px) {
       width: 250px;
       align-self: center;
-      margin:30px 0;
+      margin: 20px 0;
     }
     @media screen and (max-width: 320px) {
-      width: 140px;
+      width: 180px;
       align-self: center;
     }
   }
 `;
-
-
 
 export default Main;

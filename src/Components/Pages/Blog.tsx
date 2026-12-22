@@ -12,15 +12,15 @@ const Blog = () => {
          <Quote> 
            <b>2020-2021. </b>I had a small hobby - <b>Frontend</b>. This site, as well as a couple of other works, are the result of it. <br></br>
            <b>My stack:</b> HTML / JS / CSS / React / Redux / Bootstrap / Styled Components /  Jest <br></br>
-           <b>My GitHub:</b> https://github.com/kitsunne <br></br>
-           <b>Demo:</b> <a href ="https://social-network-besocial.netlify.app/" > Social Network</a> and <a href ="https://multifunctional.netlify.app/" > Multifunctional App</a>.
+           <b>My GitHub:</b> <InlineLink href="https://github.com/kitsunne" target="_blank" rel="noopener noreferrer">https://github.com/kitsunne</InlineLink> <br></br>
+           <b>Demo:</b> <InlineLink href="https://social-network-besocial.netlify.app/" target="_blank" rel="noopener noreferrer">Social Network</InlineLink> and <InlineLink href="https://multifunctional.netlify.app/" target="_blank" rel="noopener noreferrer">Multifunctional App</InlineLink>.
          </Quote>
           </Border>
         </Post>
         <Post>
            <Border>
          <Quote> 
-           <b>2023.</b> Started working as a QA Engineer on a AAA project in Gamedev. <br></br>
+           <b>2023.</b> Started working as a QA Engineer on an AAA project in Gamedev. <br></br>
          </Quote>
           </Border>
         </Post>
@@ -59,6 +59,25 @@ const Blog = () => {
            </Quote>
            </Border>
         </Post>
+        <Post>
+          <Border>
+            <Quote>
+              <b>2026.</b> Started working as a QA Engineer on an NDA project at Lesta Games. <br></br>
+            </Quote>
+          </Border>
+        </Post>
+        <Post>
+          <Border>
+            <Quote>
+              <ImageContainer>
+                2026. Short trip to Rome. <br></br>
+                <img src={require("../../Images/rome1.jpg")} alt="Rome 1"></img>
+                <img src={require("../../Images/rome2.jpg")} alt="Rome 2"></img>
+                <img src={require("../../Images/rome3.jpg")} alt="Rome 3"></img>
+              </ImageContainer>
+            </Quote>
+          </Border>
+        </Post>
       </Posts>
     </BlogWrapper>
   );
@@ -69,6 +88,7 @@ const BlogWrapper = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  width: 100%;
   padding-top: 150px;
   background-color: #11111b;
   @media screen and (max-width: 1920px) {
@@ -77,21 +97,23 @@ const BlogWrapper = styled.div`
 @media screen and (max-width: 1440px) {
    padding-top:130px;
 }
+@media screen and (max-width: 768px) {
+   padding-top: 70px;
+}
 @media screen and (max-width: 480px) {
-    width: 90%;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height:100%;
-    margin-top:5px;
+    width: 100%;
+    padding-top: 60px;
+    margin-top: 0;
   }
   @media screen and (max-width: 350px) {
-    margin-top:10px;
+    padding-top: 55px;
   }
 `;
 const Posts = styled.div`
 display: flex;
 flex-direction: column-reverse;
+width: 100%;
+align-items: center;
 
 
   h1 {
@@ -109,13 +131,17 @@ flex-direction: column-reverse;
 
 const Post = styled.div`
   margin:10px;
+  max-width: 100%;
   border: solid black;
-  float:left; 
   border-width: 5px 3px 3px 5px;
   border-color:  #ffffff;
   animation-name: blinking;
   animation-duration: 2s;
   animation-iteration-count: 100;
+  @media screen and (max-width: 480px) {
+    margin: 8px 0;
+    width: 100%;
+  }
   @keyframes blinking {
   50% {
     border-color: #f37a53;
@@ -129,13 +155,18 @@ const Border = styled.div`
     margin:20px;
   }
   @media screen and (max-width: 480px) {
-    margin:15px;
+    margin: 12px 8px;
     text-align: center;
+  }
+  @media screen and (max-width: 320px) {
+    margin: 10px 4px;
   }
 `;
 const Quote = styled.main`
 color: white;
 font-size:25px;
+line-height: 1.5;
+overflow-wrap: anywhere;
 @media screen and (max-width: 1920px) {
     font-size:20px;
   }
@@ -146,7 +177,9 @@ font-size:25px;
 const ImageContainer = styled.div`
   margin: 0 auto;
   img {
-    width: 420px; 
+    width: 420px;
+    max-width: 100%;
+    height: auto;
     @media screen and (max-width: 1920px) {
     width: 450px;
     } 
@@ -162,12 +195,12 @@ const ImageContainer = styled.div`
       text-align: center;
     }
     @media screen and (max-width: 480px) {
-      width: 250px;
+      width: min(250px, 100%);
       align-self: center;
-      margin:30px 0;
+      margin:20px 0;
     }
     @media screen and (max-width: 320px) {
-      width: 140px;
+      width: min(180px, 100%);
       align-self: center;
     }
   }
@@ -189,10 +222,28 @@ const StyledLink = styled.a`
 
   &:hover {
     color: white;
+    text-decoration: underline;
     transition: all 0.3s linear;
-    span {
-      color: #c863be;
-    }
+  }
+  @media screen and (max-width: 480px) {
+    display: inline-block;
+    max-width: 100%;
+    margin: 5px 0;
+    letter-spacing: 2px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+`;
+
+const InlineLink = styled.a`
+  color: #4bb49d;
+  font-weight: bold;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: all 0.2s ease-in-out;
+  &:hover {
+    color: white;
+    text-decoration: underline;
   }
 `;
 

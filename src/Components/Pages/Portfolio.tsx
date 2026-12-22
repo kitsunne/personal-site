@@ -30,9 +30,14 @@ const BlogWrapper = styled.div`
 @media screen and (max-width: 1440px) {
    padding-top:130px;
 }
+  @media screen and (max-width: 768px) {
+    padding-top: 80px;
+    height: auto;
+    padding-bottom: 40px;
+  }
   @media screen and (max-width: 480px) {
-    padding-top: 180px;
-    height: 300px;
+    padding-top: 60px;
+    height: auto;
   }
 `;
 const Text = styled.div`

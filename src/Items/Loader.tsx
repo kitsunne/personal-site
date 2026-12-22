@@ -44,9 +44,10 @@ const SvgWrapper = styled.div`
   position: relative;
   justify-content: center;
   align-items: center;
-  width: 350px;
+  width: min(350px, 100%);
   height: 350px;
   @media screen and (max-width: 480px) {
+    width: 100%;
     height: 70px;
     margin-bottom: 74px;
   }

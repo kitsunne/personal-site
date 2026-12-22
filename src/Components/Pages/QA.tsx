@@ -1,207 +1,334 @@
 import styled from "styled-components";
 
 const QA = () => {
-    document.title = "kitsunne: blog";
-  
-    return (
-      <QAWrapper>
-        <TextInfo>
-        <h1>Work experience</h1>
-        <p> - Worked on a cross-platform AAA project, a multiplayer PVP / PVE shooter in the sci-fi realism genre and CO-OP indie games</p>
-        <p> - Conducting in-engine validation of gameplay mechanics inside Unreal Engine 5 </p>
-        <p> - Performing functional / smoke / regression tests on PC and consoles (PS5, Xbox Series S/X), incl. Steam & VK Play</p>
-        <p> - Performing API testing (Swagger / Postman) and validate client–server/network scenarios </p>
-        <p> - Verifying compatibility and compliance: controllers, localization, accessibility, UI/UX standards</p>
-        <p> - Creating and maintaining test plans/cases; defining acceptance criteria and critical risk paths </p>
-        <p> - Reporting, prioritizing, and tracking defects in Jira; —-coordinate with Dev, Art, and Product</p>
-        <p> - Debugging issues using logs/crash reports (Sentry) and performance / telemetry tools </p>
-        <p> - Using DevTools, Lens / Kibana / Grafana for error monitoring and identifying bottlenecks</p>
-        <p> - Supporting releases via CI/CD: build test environments, deploy game servers/backends, manage configs and regression after merges</p>
-        <p> - Managing Steamworks releases: migrate builds between Steam branches and track versions</p>
-        <p> - Mentoring teammates and participate in hiring / onboarding</p>
-        </TextInfo>
-        <MediaInfo>
-                         <StyledLink href="https://store.steampowered.com/app/4193590/Salvation_Denied/" target="_blank" rel="sd"> --Salvation Denied on Steam-- </StyledLink>
-                 <StyledLink href="https://store.steampowered.com/app/3905450/WheelMates/" target="_blank" rel="wm"> --WheelMates on Steam-- </StyledLink>
-      </MediaInfo>
-        <OptionalInfo>
-        <Skill> Unreal Engine 5 </Skill>
-        <Skill> PC </Skill>
-        <Skill> PS5/Xbox </Skill>
-        <Skill> Perforce/Git </Skill>
-        <Skill> Jira / Confluence </Skill>
-        <Skill> Jenkins/GitLab </Skill>
-        <Skill> Postman/Swagger API </Skill>
-        <Skill> Lens/Grafana/Kibana </Skill>
-        <Skill> DevTools </Skill>
-        <Skill> Kafka </Skill>
-        <Skill> Sentry </Skill>
-        </OptionalInfo>
-      </QAWrapper>
-    );
-  };
+  document.title = "kitsunne: qa";
 
-  const QAWrapper = styled.main`
-  height: 90vh;
+  return (
+    <QAWrapper>
+      <TextInfo>
+        <h1>Work experience</h1>
+        <SectionLabel>Key responsibilities</SectionLabel>
+        <ExperienceList>
+            <li>
+              Working on a cross-platform AAA project — a multiplayer PVP / PVE
+              shooter in the sci-fi realism genre — and CO-OP indie games
+            </li>
+            <li>
+              Conducting in-engine validation of gameplay mechanics inside{" "}
+              <Accent>Unreal Engine 5</Accent>
+            </li>
+            <li>
+              Performing functional / smoke / regression testing on{" "}
+              <Accent>PC and consoles (PS5, Xbox Series S/X)</Accent>, incl.
+              Steam &amp; VK Play
+            </li>
+            <li>
+              Performing <Accent>API testing</Accent> (Swagger / Postman) and
+              validating client–server / network scenarios
+            </li>
+            <li>
+              Verifying compatibility and compliance: controllers, localization,
+              accessibility, UI/UX standards
+            </li>
+            <li>
+              Creating and maintaining test plans / cases; defining acceptance
+              criteria and critical risk paths
+            </li>
+            <li>
+              Analyzing requirements and validating specifications; applying
+              shift-left testing and maintaining test documentation in{" "}
+              <Accent>TestIt</Accent>
+            </li>
+            <li>
+              Reporting, prioritizing and tracking defects in{" "}
+              <Accent>Jira / ClickUp</Accent>, and coordinating with Dev, Art and
+              Product teams
+            </li>
+            <li>
+              Debugging issues using logs / crash reports (
+              <Accent>Sentry</Accent>) and performance / telemetry tools
+            </li>
+            <li>
+              Using <Accent>DevTools</Accent>, Lens / Kibana / Grafana for error
+              monitoring and identifying bottlenecks
+            </li>
+            <li>
+              Supporting releases via <Accent>CI/CD (Jenkins / GitLab)</Accent>:
+              assembling game builds, building test environments, deploying game
+              servers / backends, managing configs and running regression after
+              merges
+            </li>
+            <li>
+              Managing <Accent>Steamworks</Accent> releases: migrating builds
+              between Steam branches and tracking versions
+            </li>
+            <li>
+              Mentoring teammates and participating in hiring / onboarding
+            </li>
+        </ExperienceList>
+      </TextInfo>
+
+      <Shipped>
+        <SectionLabel>Shipped titles</SectionLabel>
+        <MediaInfo>
+          <StyledLink
+            href="https://store.steampowered.com/app/4193590/Salvation_Denied/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Salvation Denied on Steam
+            <Arrow aria-hidden="true">↗</Arrow>
+          </StyledLink>
+          <StyledLink
+            href="https://store.steampowered.com/app/3905450/WheelMates/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WheelMates on Steam
+            <Arrow aria-hidden="true">↗</Arrow>
+          </StyledLink>
+        </MediaInfo>
+      </Shipped>
+
+      <OptionalInfo>
+        <SectionLabel>Tools &amp; Stack</SectionLabel>
+        <SkillsList>
+          <Skill>Unreal Engine 5</Skill>
+          <Skill>PC / PS5 / Xbox</Skill>
+          <Skill>Steam Deck</Skill>
+          <Skill>Git / Perforce / Fork</Skill>
+          <Skill>Jira / Confluence</Skill>
+          <Skill>ClickUp</Skill>
+          <Skill>TestIt/TestRail</Skill>
+          <Skill>Jenkins/GitLab/TeamCity</Skill>
+          <Skill>Postman/Swagger API</Skill>
+          <Skill>DevTools</Skill>
+          <Skill>Lens</Skill>
+          <Skill>Grafana / Kibana</Skill>
+          <Skill>Kafka</Skill>
+          <Skill>Jaeger UI</Skill>
+          <Skill>Apache Bench</Skill>
+          <Skill>Sentry</Skill>
+          <Skill>Figma</Skill>
+        </SkillsList>
+      </OptionalInfo>
+    </QAWrapper>
+  );
+};
+
+const QAWrapper = styled.main`
+  height: auto;
+  min-height: 80vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   color: white;
-  margin: auto;
+  margin: 0 auto;
   width: 85%;
+  padding: 40px 0 60px;
 
   @media screen and (max-width: 1920px) {
     width: 90%;
   }
-  @media screen and (max-width: 1440px) {
-    width: 90%;
-  }
   @media screen and (max-width: 1024px) {
-    width: 90%;
-    margin-top:100px;
+    width: 92%;
+    padding: 30px 0 50px;
   }
   @media screen and (max-width: 768px) {
-    width: 90%;
-    flex-direction: column;
-    text-align: center;
-    position: absolute;
-    top: 50%;
-    transform: translate(0, -50%);
-    margin-top:300px;
+    width: 100%;
+    padding: 60px 10px 45px;
   }
   @media screen and (max-width: 480px) {
-    width: 95%;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height:90%;
-    margin-top:330px;
+    padding: 55px 14px 35px;
   }
-  @media screen and (max-width: 350px) {
-    margin-top:240px;
-  }
-  @media screen and (max-width: 300px) {
-    margin-top:340px;
-  }
-  @media screen and (max-width: 250px) {
-    margin-top:380px;
-  }
- 
 `;
 
-const TextInfo = styled.main`
- h1{
-  display: flex;
-  justify-content: center;
+const TextInfo = styled.section`
+  width: 100%;
+  max-width: 920px;
+  text-align: center;
+
+  h1 {
     font-size: 30px;
     font-weight: bold;
     color: white;
     animation-name: blinking;
-  animation-duration: 2s;
-  animation-iteration-count: 100;
+    animation-duration: 2s;
+    animation-iteration-count: 100;
 
     @keyframes blinking {
-  50% {
-    color: #4bb49d;
-    text-shadow: 0px 0px 29px #4bb49d;
-  }
+      50% {
+        color: #f37a53;
+        text-shadow: 0px 0px 29px #f37a53;
+      }
     }
   }
 
   @media screen and (max-width: 480px) {
+    h1 {
+      font-size: 22px;
+    }
+  }
+`;
+
+const SectionLabel = styled.div`
+  color: #5b5c66;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 8px 0 18px;
+
+  @media screen and (max-width: 480px) {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 6px 0 14px;
+  }
+`;
+
+const ExperienceList = styled.ul`
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+
+  li {
+    position: relative;
+    padding-left: 26px;
+    color: #e1e3ef;
     font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    &::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #4bb49d;
+      font-weight: bold;
+    }
   }
 
+  @media screen and (max-width: 480px) {
+    gap: 12px;
+    li {
+      font-size: 13.5px;
+      padding-left: 20px;
+    }
+  }
+`;
+
+const Accent = styled.span`
+  color: #4bb49d;
+  font-weight: bold;
+`;
+
+const Shipped = styled.div`
+  margin: 34px auto 0;
+  width: 100%;
+  max-width: 920px;
 `;
 
 const MediaInfo = styled.div`
-  margin: auto;
-  img {
-    width: 300px;
-    border-radius: 5%; 
-    @media screen and (max-width: 1920px) {
-    width: 550px;
-    } 
-    @media screen and (max-width: 1440px) {
-      width: 550px;
-    }
-    @media screen and (max-width: 1024px) {
-      width: 600px;
-    }
-    @media screen and (max-width: 768px) {
-      width: 450px;
-      align-self: center;
-      text-align: center;
-    }
-    @media screen and (max-width: 480px) {
-      width: 350px;
-      margin:10px 0;
-    }
-    @media screen and (max-width: 350px) {
-      width: 250px;
-      align-self: center;
-    }
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  max-width: 100%;
+`;
+
+const StyledLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #4bb49d;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding: 10px 18px;
+  border: 1px solid rgba(75, 180, 157, 0.4);
+  border-radius: 6px;
+  background: rgba(75, 180, 157, 0.06);
+  transition: all 0.25s ease-in-out;
+
+  &:hover {
+    color: white;
+    border-color: #4bb49d;
+    background: rgba(75, 180, 157, 0.14);
+    box-shadow: 0 0 18px rgba(75, 180, 157, 0.3);
+  }
+
+  @media screen and (max-width: 480px) {
+    letter-spacing: 0.5px;
+    font-size: 12px;
+    padding: 8px 12px;
+    gap: 7px;
+  }
+  @media screen and (max-width: 350px) {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+`;
+
+const Arrow = styled.span`
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.25s ease-in-out;
+
+  ${StyledLink}:hover & {
+    transform: translate(2px, -2px);
   }
 `;
 
 const OptionalInfo = styled.div`
   display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  align-items: left;
-  height: 450px;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
-  padding: 50px 50px;
-  font-size: 20px;
-  @media screen and (max-width: 1920px) {
-    font-size: 18px;
-  }
-  @media screen and (max-width: 780px) {
-      height: 100%;
-      font-size: 15px;
-      flex-direction: column;
-      align-items:center;
-      flex-wrap: wrap;
-      padding: 40px 20px;
-    }
-    @media screen and (max-width: 480px) {
-      height: 100%;
-      font-size: 12px;
-      flex-direction: column;
-      flex-wrap: wrap;
-      padding: 40px 20px;
-    }
-  `;
+  max-width: 920px;
+  margin: 38px auto 0;
+  height: auto;
+`;
 
-  const StyledLink = styled.a`
-  margin: 0 20px;
-  transition: all 0.2s ease-in-out;
-  position: relative;
-  color: #4bb49d;
-  font-weight: bold;
-  text-decoration: none;
-  font-size: 1.1rem;
-  letter-spacing: 5px;
-  border-radius: 4px;
-  padding: 5px;
-  font-size: 18px;
-
-
-  &:hover {
-    color: white;
-    transition: all 0.3s linear;
-    span {
-      color: #c863be;
-    }
-  }
+const SkillsList = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
 `;
 
 const Skill = styled.div`
-color:#f37a53;
-font-weight: bold;
-text-shadow: 0px 0px 29px #4bb49d;
-`;
+  color: #f37a53;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 6px 12px;
+  border: 1px solid #5b5c66;
+  border-radius: 4px;
+  background: rgba(243, 122, 83, 0.05);
+  text-shadow: 0px 0px 14px rgba(75, 180, 157, 0.6);
+  transition: all 0.25s ease;
 
+  &:hover {
+    border-color: #4bb49d;
+    box-shadow: 0px 0px 18px rgba(75, 180, 157, 0.35);
+  }
+
+  @media screen and (max-width: 480px) {
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  @media screen and (max-width: 350px) {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+`;
 
 export default QA;
