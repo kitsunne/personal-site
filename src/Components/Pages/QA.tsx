@@ -1,4 +1,18 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+const headingBlink = keyframes`
+  50% {
+    color: #f37a53;
+    text-shadow: 0px 0px 29px #f37a53;
+  }
+`;
+
+const frameBlink = keyframes`
+  50% {
+    border-color: #f37a53;
+    box-shadow: 0px 0px 29px #f37a53;
+  }
+`;
 
 const QA = () => {
   document.title = "kitsunne: qa";
@@ -8,6 +22,7 @@ const QA = () => {
       <TextInfo>
         <h1>Work experience</h1>
         <SectionLabel>Key responsibilities</SectionLabel>
+        <ExperienceFrame>
         <ExperienceList>
             <li>
               Working on a cross-platform AAA project — a multiplayer PVP / PVE
@@ -66,6 +81,7 @@ const QA = () => {
               Mentoring teammates and participating in hiring / onboarding
             </li>
         </ExperienceList>
+        </ExperienceFrame>
       </TextInfo>
 
       <Shipped>
@@ -153,16 +169,9 @@ const TextInfo = styled.section`
     font-size: 30px;
     font-weight: bold;
     color: white;
-    animation-name: blinking;
+    animation-name: ${headingBlink};
     animation-duration: 2s;
     animation-iteration-count: 100;
-
-    @keyframes blinking {
-      50% {
-        color: #f37a53;
-        text-shadow: 0px 0px 29px #f37a53;
-      }
-    }
   }
 
   @media screen and (max-width: 480px) {
@@ -184,6 +193,23 @@ const SectionLabel = styled.div`
     font-size: 11px;
     letter-spacing: 2px;
     margin: 6px 0 14px;
+  }
+`;
+
+const ExperienceFrame = styled.div`
+  border: solid #ffffff;
+  border-width: 5px 3px 3px 5px;
+  border-radius: 12px 4px 12px 4px;
+  background: rgba(17, 17, 27, 0.55);
+  padding: 26px 32px;
+  animation-name: ${frameBlink};
+  animation-duration: 2s;
+  animation-iteration-count: 100;
+
+  @media screen and (max-width: 480px) {
+    padding: 18px 16px;
+    border-width: 3px 2px 2px 3px;
+    border-radius: 8px 3px 8px 3px;
   }
 `;
 
